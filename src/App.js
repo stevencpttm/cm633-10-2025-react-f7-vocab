@@ -1,25 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import { App, View } from "framework7-react";
+import TabPage from "./pages/TabPage";
 
-function App() {
+const f7params = {
+  name: "Vocab App",
+  view: {
+    browserHistory: true,
+  },
+  routes: [
+    {
+      path: "/",
+      component: TabPage,
+    },
+  ],
+};
+
+export default function () {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <App theme="auto" {...f7params}>
+      <View main url="/" />
+    </App>
   );
 }
-
-export default App;
